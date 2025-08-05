@@ -10,7 +10,7 @@ const newMemesDiv = document.querySelector('#generated-memes');
 genBtn.addEventListener('click', function(e) {
     e.preventDefault();
 
-    const imagefile = imageFileInput.files[0];
+    const imageFile = imageFileInput.files[0];
     let url;
 
     if (imageFile) {
