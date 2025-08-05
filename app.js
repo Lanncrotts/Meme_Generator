@@ -1,4 +1,5 @@
 const imageURL = document.querySelector('#image-url');
+const imageFileInput = document.querySelector('#image-file');
 const topText = document.querySelector('#top-text');
 const bottomText = document.querySelector('#bottom-text');
 const genBtn = document.querySelector('#generate-button');
@@ -9,16 +10,24 @@ const newMemesDiv = document.querySelector('#generated-memes');
 genBtn.addEventListener('click', function(e) {
     e.preventDefault();
 
-    const url = imageURL.value;
-    const top = topText.value;
-    const bottom = bottomText.value;
+    const imagefile = imageFileInput.files[0];
+    let url;
+
+    if (imageFile) {
+        url=URL.createObjectURL(imageFile);
+    } else {
+        url = imageURL.value.trim();
+    }
+
+    const top = topText.value.trim();
+    const bottom = bottomText.value.trim();
 
     // ===Account for Empty Input Fields (Accounting for Spaces)=== //
-    if(url.trim() === '') {
-        return alert('Must have input in "Image URL"');
-    } else if (top.trim() === '') {
+    if(!url) {
+        return alert('You must upload a valid image file or enter a valid image URL');
+    } else if (!top) {
         return alert('Must have input in "Top Text"');
-    } else if (bottom.trim() === '') {
+    } else if (!bottom) {
         return alert('Must have input in "Bottom Text"');
     }
 
@@ -56,6 +65,7 @@ genBtn.addEventListener('click', function(e) {
 
     // ===Clearing Input Fields=== //
     imageURL.value = "";
+    imageFileInput.value = "";
     topText.value = "";
     bottomText.value = "";
 });
