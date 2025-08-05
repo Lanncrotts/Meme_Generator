@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Margarine&display=swap" rel="stylesheet">
+
+    <!-- Main CSS Stylesheet -->
+    <link rel="stylesheet" href="app.css">
+    <title>Meme Generator</title>
+</head>
+<body>
+    <header>
+            <h1 id="page-title">Meme Generator</h1>
+            <p class="basic-text">Fill out the form below to create your own meme!</p>
+    </header>
+
+    <main>
+
+        <!-- Meme Generation Form -->
+        <div id="form-div">
+            <form id="meme-form">
+
+                <!-- Image URL Input -->
+                <div class="form-input">
+                    <label for="image-url">Image URL:</label>
+                    <input id="image-url" placeholder="https://www.sample-image-url.com" class="input-elements" required><br>
+                </div>
+
+                <!-- Top Text Input -->
+                <div class="form-input">
+                    <label for="top-text">Top Text:</label>
+                    <input id="top-text" placeholder="Top line of meme text" class="input-elements" required><br>
+                </div>
+
+                <!-- Bottom Text Input -->
+                <div class="form-input">
+                    <label for="bottom-text">Bottom Text: </label>
+                    <input id="bottom-text" placeholder="Bottom line of meme text" class="input-elements" required><br>
+                </div>
+
+                <!-- Generate Meme Button -->
+                <div>
+                    <button id="generate-button">Generate Meme!</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Container to Display Newly Generated Memes -->
+        <div id="generated-memes"></div>
+
+    </main>
+
+    <footer>
+            <p>&copy; 2025 Meme Generator by Lexi Crotts</p>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
